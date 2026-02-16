@@ -1,0 +1,15 @@
+# This file connects account-service to the Config Server
+# It tells Spring Boot:
+# 1. Application name
+# 2. Where Config Server is running
+# 3. Which profile config to load from GitHub
+
+spring:
+  application:
+    name: account-service   # Must match GitHub file name (account-service-dev.yml)
+
+  config:
+    import: "optional:configserver:http://localhost:8877"
+
+  profiles:
+    active: dev
